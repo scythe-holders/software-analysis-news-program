@@ -1,0 +1,13 @@
+/api/register	POST	Register a user	Public
+/api/login	POST	Log in	Public
+/api/logout	POST	Log out	Logged-in user
+/api/programs	GET	View news categories	Public
+/api/reports	POST	Submit news	User
+/api/my-reports	GET	View own submissions	User
+/api/reports/{id}	PUT	Edit returned news	Owner
+/api/reports/{id}/files	POST	Upload attachments	Owner
+/api/admin/reports	GET	View submitted news	Admin
+/api/admin/reports/{id}/review	PATCH	Approve, reject, or request changes	Admin
+/api/admin/reports/{id}	DELETE	Remove a report	Admin
+/api/admin/users/{id}/role	PATCH	Change user role	Admin
+/api/public/news	GET	View approved news	Public
