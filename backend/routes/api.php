@@ -8,6 +8,7 @@ use App\Http\Controllers\ReportFileController;
 use App\Http\Controllers\Admin\ReportReviewController;
 use App\Http\Controllers\Admin\UserRoleController;
 use App\Http\Controllers\PublicNewsController;
+use Illuminate\Http\Request;
 
 // Public APIs
 Route::post('/register', [AuthController::class, 'register']);
@@ -19,6 +20,11 @@ Route::get('/public/news', [PublicNewsController::class, 'index']);
 
 // Authenticated user APIs
 Route::middleware('auth:sanctum')->group(function () {
+
+   Route::get('/me', function (Request $request) {
+        return response()->json($request->user());
+    });
+
 
     Route::post('/logout', [AuthController::class, 'logout']);
 
@@ -42,6 +48,7 @@ Route::middleware(['auth:sanctum', 'can:admin'])
     ->prefix('admin')
     ->group(function () {
 
+        
         Route::get('/reports', [
             ReportReviewController::class,
             'index'
