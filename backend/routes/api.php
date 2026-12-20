@@ -49,6 +49,7 @@ Route::middleware(['auth:sanctum', 'can:admin'])
     ->group(function () {
 
         
+    
         Route::get('/reports', [
             ReportReviewController::class,
             'index'
