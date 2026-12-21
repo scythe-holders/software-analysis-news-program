@@ -48,7 +48,9 @@ Route::middleware(['auth:sanctum', 'can:admin'])
     ->prefix('admin')
     ->group(function () {
 
-        
+        Route::get('/users', function () {
+    return \App\Models\User::select('id', 'name', 'email', 'role')->get();
+});
     
         Route::get('/reports', [
             ReportReviewController::class,
