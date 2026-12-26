@@ -32,7 +32,27 @@ class AuthController extends Controller
             'token' => $token
         ], 200);
     }
+    public function register(\Illuminate\Http\Request $request)
+{
+    $data = $request->validate([
+        'name' => ['required', 'string', 'max:255'],
+        'username' => ['required', 'string', 'max:255', 'unique:users,username'],
+        'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+        'password' => ['required', 'string', 'min:8'],
+    ]);
 
+    $user = new \App\Models\User();
+    $user->name = $data['name'];
+    $user->username = $data['username'];
+    $user->email = $data['email'];
+    $user->password = \Illuminate\Support\Facades\Hash::make($data['password']);
+    $user->role = 'user';
+    $user->save();
+
+    return response()->json([
+        'message' => 'Registration successful.',
+    ], 201);
+}
     // LOGOUT
     public function logout(Request $request)
     {

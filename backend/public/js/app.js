@@ -136,22 +136,36 @@
         users = result;
     }
     async function apiGet(endpoint) {
-        const response = await fetch(`/api/${endpoint}`, {
-            method: "GET",
-            headers: {
-                Accept: "application/json",
-            },
-        });
+    const response = await fetch(`/api/${endpoint}`, {
+        method: "GET",
+        headers: {
+            Accept: "application/json",
+        },
+    });
 
-        const result = await response.json();
+    const result = await response.json();
 
-        if (!response.ok) {
-            throw new Error(result.message || "API request failed");
-        }
-
-        // Supports ordinary arrays and Laravel paginated responses.
-        return Array.isArray(result) ? result : result.data;
+    if (!response.ok) {
+        throw new Error(result.message || "API request failed");
     }
+
+    // Accept an array or common Laravel response formats.
+    const list = Array.isArray(result)
+        ? result
+        : (
+            result?.data?.data ??
+            result?.data ??
+            result?.news ??
+            result?.reports ??
+            result?.programs
+        );
+
+    if (!Array.isArray(list)) {
+        throw new Error(`The ${endpoint} API did not return a list.`);
+    }
+
+    return list;
+}
     const icons = {
         home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
         send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
@@ -261,10 +275,15 @@
         }, 3200);
     }
     function go(next) {
-        page = next;
-        scrollTo(0, 0);
-        render();
+    page = next;
+    scrollTo(0, 0);
+    render();
+
+    // Get the latest news whenever the public page opens.
+    if (next === "public") {
+        loadPublicData();
     }
+}
     function setSession(role) {
         session =
             role === "admin"

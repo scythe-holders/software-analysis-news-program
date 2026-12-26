@@ -18,7 +18,7 @@
   </div>
   <div id="overlay"></div>
   <div id="toast-region"></div>
-  <script src="{{ asset('js/app.js') }}" defer></script>
+  <script src="{{ asset('js/khabarrasan-storage.js') }}" defer></script>
 </body>
 
 </html>
